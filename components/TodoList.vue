@@ -2,6 +2,9 @@
   <div class="container mt-5">
     <h1 class="mb-4 text-center">To-Do List</h1>
     <AddTodo @add="addTodo" />
+    <p v-if="todos.length" class="text-muted">
+      {{ remainingCount }} {{ remainingCount === 1 ? 'task' : 'tasks' }} remaining
+    </p>
     <ul class="list-group">
       <TodoItem
         v-for="todo in todos"
@@ -16,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
 import { v4 as uuidv4 } from 'uuid';
 import AddTodo from './AddTodo.vue';
 import TodoItem from './TodoItem.vue';
@@ -28,6 +31,8 @@ interface Todo {
 }
 
 const todos = ref<Todo[]>([]);
+
+const remainingCount = computed(() => todos.value.filter(todo => !todo.done).length);
 
 // Load todos from LocalStorage on mount
 onMounted(() => {
