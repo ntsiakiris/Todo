@@ -9,6 +9,7 @@
         :todo="todo"
         @remove="removeTodo"
         @edit="editTodo"
+        @toggle="toggleTodo"
       />
     </ul>
   </div>
@@ -23,6 +24,7 @@ import TodoItem from './TodoItem.vue';
 interface Todo {
   id: string;
   text: string;
+  done?: boolean;
 }
 
 const todos = ref<Todo[]>([]);
@@ -52,6 +54,13 @@ const editTodo = (id: string, newText: string) => {
   const todo = todos.value.find(todo => todo.id === id);
   if (todo) {
     todo.text = newText;
+  }
+};
+
+const toggleTodo = (id: string) => {
+  const todo = todos.value.find(todo => todo.id === id);
+  if (todo) {
+    todo.done = !todo.done;
   }
 };
 </script>
