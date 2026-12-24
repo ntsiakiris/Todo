@@ -15,6 +15,9 @@
         @toggle="toggleTodo"
       />
     </ul>
+    <button v-if="hasCompleted" @click="clearCompleted" class="btn btn-sm btn-outline-secondary mt-3">
+      Clear completed
+    </button>
   </div>
 </template>
 
@@ -33,6 +36,8 @@ interface Todo {
 const todos = ref<Todo[]>([]);
 
 const remainingCount = computed(() => todos.value.filter(todo => !todo.done).length);
+
+const hasCompleted = computed(() => todos.value.some(todo => todo.done));
 
 // Load todos from LocalStorage on mount
 onMounted(() => {
@@ -53,6 +58,10 @@ const addTodo = (text: string) => {
 
 const removeTodo = (id: string) => {
   todos.value = todos.value.filter(todo => todo.id !== id);
+};
+
+const clearCompleted = () => {
+  todos.value = todos.value.filter(todo => !todo.done);
 };
 
 const editTodo = (id: string, newText: string) => {
