@@ -5,9 +5,21 @@
     <p v-if="todos.length" class="text-muted">
       {{ remainingCount }} {{ remainingCount === 1 ? 'task' : 'tasks' }} remaining
     </p>
+    <div v-if="todos.length" class="btn-group btn-group-sm mb-3">
+      <button
+        v-for="option in filters"
+        :key="option"
+        @click="filter = option"
+        class="btn btn-outline-primary"
+        :class="{ active: filter === option }"
+        :aria-pressed="filter === option"
+      >
+        {{ option }}
+      </button>
+    </div>
     <ul class="list-group">
       <TodoItem
-        v-for="todo in todos"
+        v-for="todo in filteredTodos"
         :key="todo.id"
         :todo="todo"
         @remove="removeTodo"
@@ -34,6 +46,16 @@ interface Todo {
 }
 
 const todos = ref<Todo[]>([]);
+
+const filters = ['All', 'Active', 'Done'] as const;
+
+const filter = ref<(typeof filters)[number]>('All');
+
+const filteredTodos = computed(() => {
+  if (filter.value === 'Active') return todos.value.filter(todo => !todo.done);
+  if (filter.value === 'Done') return todos.value.filter(todo => todo.done);
+  return todos.value;
+});
 
 const remainingCount = computed(() => todos.value.filter(todo => !todo.done).length);
 
