@@ -17,6 +17,7 @@
         {{ option }}
       </button>
     </div>
+    <p v-if="loaded && !filteredTodos.length" class="text-center text-muted">{{ emptyMessage }}</p>
     <ul class="list-group">
       <TodoItem
         v-for="todo in filteredTodos"
@@ -47,6 +48,8 @@ interface Todo {
 
 const todos = ref<Todo[]>([]);
 
+const loaded = ref(false);
+
 const filters = ['All', 'Active', 'Done'] as const;
 
 const filter = ref<(typeof filters)[number]>('All');
@@ -59,6 +62,11 @@ const filteredTodos = computed(() => {
 
 const remainingCount = computed(() => todos.value.filter(todo => !todo.done).length);
 
+const emptyMessage = computed(() => {
+  if (!todos.value.length) return 'No tasks yet. Add one above!';
+  return filter.value === 'Active' ? 'No active tasks.' : 'No completed tasks.';
+});
+
 const hasCompleted = computed(() => todos.value.some(todo => todo.done));
 
 // Load todos from LocalStorage on mount
@@ -67,6 +75,7 @@ onMounted(() => {
   if (savedTodos) {
     todos.value = JSON.parse(savedTodos);
   }
+  loaded.value = true;
 });
 
 // Watch for changes and update LocalStorage
