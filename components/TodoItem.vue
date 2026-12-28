@@ -42,7 +42,7 @@ const toggle = () => {
 };
 
 const edit = () => {
-  const newText = prompt('Edit task:', props.todo.text);
+  const newText = prompt('Edit task:', props.todo.text)?.trim();
   if (newText) {
     emit('edit', props.todo.id, newText);
   }
