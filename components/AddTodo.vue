@@ -21,8 +21,9 @@ const emit = defineEmits<{
 const newTodo = ref('');
 
 const add = () => {
-  if (newTodo.value.trim()) {
-    emit('add', newTodo.value);
+  const text = newTodo.value.trim();
+  if (text) {
+    emit('add', text);
     newTodo.value = ''; 
   }
 };
