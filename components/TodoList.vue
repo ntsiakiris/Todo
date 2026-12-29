@@ -28,6 +28,9 @@
         @toggle="toggleTodo"
       />
     </ul>
+    <button v-if="remainingCount" @click="markAllDone" class="btn btn-sm btn-outline-success mt-3 me-2">
+      Mark all as done
+    </button>
     <button v-if="hasCompleted" @click="clearCompleted" class="btn btn-sm btn-outline-secondary mt-3">
       Clear completed
     </button>
@@ -89,6 +92,12 @@ const addTodo = (text: string) => {
 
 const removeTodo = (id: string) => {
   todos.value = todos.value.filter(todo => todo.id !== id);
+};
+
+const markAllDone = () => {
+  todos.value.forEach(todo => {
+    todo.done = true;
+  });
 };
 
 const clearCompleted = () => {
