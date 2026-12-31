@@ -7,7 +7,7 @@
       class="form-control"
       placeholder="Add a new task"
     />
-    <button @click="add" class="btn btn-primary">Add</button>
+    <button @click="add" class="btn btn-primary" :disabled="!newTodo.trim()">Add</button>
   </div>
 </template>
 
