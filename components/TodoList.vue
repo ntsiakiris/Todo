@@ -65,6 +65,11 @@ const filteredTodos = computed(() => {
 
 const remainingCount = computed(() => todos.value.filter(todo => !todo.done).length);
 
+// Show the number of remaining tasks in the browser tab title
+useHead({
+  title: () => (remainingCount.value ? `(${remainingCount.value}) To-Do List` : 'To-Do List'),
+});
+
 const emptyMessage = computed(() => {
   if (!todos.value.length) return 'No tasks yet. Add one above!';
   return filter.value === 'Active' ? 'No active tasks.' : 'No completed tasks.';
